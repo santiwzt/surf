@@ -20,12 +20,12 @@
 <meta property="og:image" content="https://santiwzt.github.io/surf/assets/img/hero.jpg">
 <meta property="og:image:alt" content="Ro Bassetto en la playa con su tabla de surf">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="image" href="assets/img/hero.jpg" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" imagesrcset="assets/img/hero-800.webp 800w, assets/img/hero-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsActivityLocation", "name": "Ro Bassetto Surf", "alternateName": "Ro Bassetto Surf · Coaching & Training Integral 360°", "description": "Entrenamiento integral para surfistas de todos los niveles: preparación física, técnica aplicada al surf y surfskate.", "url": "https://santiwzt.github.io/surf/", "image": "https://santiwzt.github.io/surf/assets/img/hero.jpg", "logo": "https://santiwzt.github.io/surf/assets/img/apple-touch-icon.png", "sport": "Surfing", "address": {"@type": "PostalAddress", "streetAddress": "Club Ocampo, Costa Salguero", "addressLocality": "Ciudad Autónoma de Buenos Aires", "addressCountry": "AR"}, "areaServed": "Buenos Aires", "currenciesAccepted": "ARS", "paymentAccepted": "Transferencia bancaria", "sameAs": ["https://www.instagram.com/robassetto.surf/", "https://www.instagram.com/surfingbaires/"], "makesOffer": [{"@type": "Offer", "name": "Clase individual", "price": "40000", "priceCurrency": "ARS", "description": "1 clase de 1 hora"}, {"@type": "Offer", "name": "Pack 4 clases", "price": "152000", "priceCurrency": "ARS", "description": "4 clases de 1 hora, 5% de descuento"}, {"@type": "Offer", "name": "Pack 8 clases", "price": "288000", "priceCurrency": "ARS", "description": "8 clases de 1 hora, 10% de descuento"}, {"@type": "Offer", "name": "Pack 10 clases", "price": "340000", "priceCurrency": "ARS", "description": "10 clases de 1 hora, 15% de descuento"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Necesito saber surfear?", "acceptedAnswer": {"@type": "Answer", "text": "No. El entrenamiento es para surfistas de todos los niveles: arrancamos desde donde estás."}}, {"@type": "Question", "name": "¿Dónde son las clases?", "acceptedAnswer": {"@type": "Answer", "text": "En Surfing Baires, Club Ocampo · Costa Salguero, CABA."}}, {"@type": "Question", "name": "¿Cuánto dura cada clase y en qué horario?", "acceptedAnswer": {"@type": "Answer", "text": "Cada clase dura 1 hora. Hay disponibilidad de 8:00 a 13:00 hs."}}, {"@type": "Question", "name": "¿Cuántas veces por semana tengo que ir?", "acceptedAnswer": {"@type": "Answer", "text": "La frecuencia la elegís vos. Los packs te sirven para organizarte y pagar menos por clase."}}, {"@type": "Question", "name": "¿Cómo pago?", "acceptedAnswer": {"@type": "Answer", "text": "Por transferencia al alias rnbassetto.mp."}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -37,12 +37,16 @@
       <img src="assets/img/logo.jpg" alt="" width="40" height="40">
       <span>Ro Bassetto</span>
     </a>
-    <nav aria-label="Secciones">
-      <ul class="menu">
+    <nav aria-label="Secciones" class="nav">
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+        <span class="menu-ico" aria-hidden="true"><i></i><i></i></span><span class="menu-txt">Menú</span>
+      </button>
+      <ul class="menu" id="menu">
         <li><a href="#programa">Programa</a></li>
         <li><a href="#galeria">Herramientas</a></li>
         <li><a href="#planes">Planes</a></li>
         <li><a href="#faq">Preguntas</a></li>
+        <li class="menu-cta"><a href="#contacto">Reservá tu clase</a></li>
       </ul>
     </nav>
     <a class="btn sm" href="#contacto">Reservá</a>
@@ -52,7 +56,10 @@
 <main id="contenido">
   <!-- Portada -->
   <section class="hero" id="inicio">
-    <img class="hero-bg" src="assets/img/hero.jpg" alt="Ro Bassetto en la playa con su tabla" width="1600" height="1951" fetchpriority="high">
+    <picture>
+      <source type="image/webp" srcset="assets/img/hero-800.webp 800w, assets/img/hero-1600.webp 1600w" sizes="100vw">
+      <img class="hero-bg" src="assets/img/hero.jpg" alt="Ro Bassetto en la playa con su tabla" width="1600" height="1951" fetchpriority="high">
+    </picture>
     <div class="wrap hero-in">
       <p class="hero-small">Entrenamiento de surf · Costa Salguero, Buenos Aires</p>
       <h1>Entrená<br>como <span>surfista.</span></h1>
@@ -96,7 +103,6 @@
       <article class="row reveal">
         <div class="row-img"><img src="assets/img/gym.jpg" alt="Entrenamiento de fuerza con barra" loading="lazy" decoding="async"></div>
         <div class="row-text">
-          <span class="row-n">01</span>
           <h3>Capacidades físicas</h3>
           <p>Fuerza, estabilidad, movilidad, flexibilidad dinámica y potencia.</p>
         </div>
@@ -104,7 +110,6 @@
       <article class="row flip reveal">
         <div class="row-img"><img src="assets/img/pool.jpg" alt="Práctica con tabla en la pileta" loading="lazy" decoding="async"></div>
         <div class="row-text">
-          <span class="row-n">02</span>
           <h3>Técnica</h3>
           <p>Trabajo fuera del agua y pileta con tabla, según disponibilidad.</p>
         </div>
@@ -112,7 +117,6 @@
       <article class="row reveal">
         <div class="row-img"><img src="assets/img/skate1.jpg" alt="Maniobra de surfskate" loading="lazy" decoding="async"></div>
         <div class="row-text">
-          <span class="row-n">03</span>
           <h3>Surfskate</h3>
           <p>Objetivos técnicos específicos en superficies planas o con pendiente.</p>
         </div>
@@ -150,7 +154,7 @@
           <p class="amt">$40.000</p>
           <p class="per"><b>$40.000</b> por clase</p>
           <p class="save muted">Ideal para probar</p>
-          <a class="btn plan-btn line" href="#contacto">Elegir clase suelta</a>
+          <a class="btn plan-btn line" href="#contacto" data-plan="Clase suelta">Elegir clase suelta</a>
         </article>
         <article class="plan reveal">
           <div class="plan-top"><h3>Pack 4</h3><span class="off">5% OFF</span></div>
@@ -158,7 +162,7 @@
           <p class="amt">$152.000</p>
           <p class="per"><s><span class="sr-only">Antes </span>$40.000</s> <b>$38.000</b> por clase</p>
           <p class="save">Ahorrás <b>$8.000</b></p>
-          <a class="btn plan-btn line" href="#contacto">Elegir Pack 4</a>
+          <a class="btn plan-btn line" href="#contacto" data-plan="Pack 4">Elegir Pack 4</a>
         </article>
         <article class="plan reveal">
           <div class="plan-top"><h3>Pack 8</h3><span class="off">10% OFF</span></div>
@@ -166,7 +170,7 @@
           <p class="amt">$288.000</p>
           <p class="per"><s><span class="sr-only">Antes </span>$40.000</s> <b>$36.000</b> por clase</p>
           <p class="save">Ahorrás <b>$32.000</b></p>
-          <a class="btn plan-btn line" href="#contacto">Elegir Pack 8</a>
+          <a class="btn plan-btn line" href="#contacto" data-plan="Pack 8">Elegir Pack 8</a>
         </article>
         <article class="plan hot reveal">
           <span class="flag">Mayor ahorro</span><div class="plan-top"><h3>Pack 10</h3><span class="off">15% OFF</span></div>
@@ -174,7 +178,7 @@
           <p class="amt">$340.000</p>
           <p class="per"><s><span class="sr-only">Antes </span>$40.000</s> <b>$34.000</b> por clase</p>
           <p class="save">Ahorrás <b>$60.000</b></p>
-          <a class="btn plan-btn" href="#contacto">Elegir Pack 10</a>
+          <a class="btn plan-btn" href="#contacto" data-plan="Pack 10">Elegir Pack 10</a>
         </article>
       </div>
       <ul class="plan-info reveal">
@@ -184,6 +188,30 @@
         <li><b>Pago</b> por transferencia · alias rnbassetto.mp</li>
       </ul>
       <p class="fine">Valores en pesos argentinos.</p>
+    </div>
+  </section>
+
+  <!-- Cómo arrancar -->
+  <section class="steps" id="como">
+    <div class="wrap">
+      <h2 class="reveal">Arrancar es<br><span>simple.</span></h2>
+      <ol class="step-list">
+        <li class="step reveal">
+          <span class="step-n" aria-hidden="true">1</span>
+          <h3>Escribime</h3>
+          <p>Mandame un mensaje por Instagram y contame tu nivel y qué querés mejorar.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-n" aria-hidden="true">2</span>
+          <h3>Elegí tu pack</h3>
+          <p>Clase suelta o pack de 4, 8 o 10. Pagás por transferencia al alias.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-n" aria-hidden="true">3</span>
+          <h3>A entrenar</h3>
+          <p>Nos vemos en Club Ocampo, Costa Salguero, entre las 8 y las 13 hs.</p>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -223,19 +251,41 @@
     <div class="wrap cta-in">
       <h2>Nos vemos<br>en el agua.</h2>
       <p>Escribime por Instagram y armamos tu plan.</p>
+      <div class="pick" id="pick" hidden>
+        <p class="pick-label">Tu mensaje para Ro</p>
+        <p class="pick-msg" id="pick-msg"></p>
+        <button class="copy" id="copy-msg" type="button">Copiar mensaje</button>
+      </div>
       <div class="ig">
         <a class="btn" href="https://www.instagram.com/robassetto.surf/" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@robassetto.surf<span class="sr-only"> (se abre en otra pestaña)</span></a>
         <a class="btn ghost" href="https://www.instagram.com/surfingbaires/" target="_blank" rel="noopener">@surfingbaires<span class="sr-only"> (se abre en otra pestaña)</span></a>
       </div>
+      <a class="where" href="https://www.google.com/maps/search/?api=1&amp;query=Surfing%20Baires%20Costa%20Salguero%20Buenos%20Aires" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        Cómo llegar a Club Ocampo, Costa Salguero<span class="sr-only"> (se abre en otra pestaña)</span></a>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <span>Ro Bassetto Surf · Coaching &amp; Training Integral 360°</span>
-    <span>Club Ocampo · Costa Salguero, CABA</span>
+  <div class="wrap foot">
+    <div class="foot-brand">
+      <img src="assets/img/logo.jpg" alt="" width="44" height="44" loading="lazy">
+      <div>
+        <b>Ro Bassetto Surf</b>
+        <span>Coaching &amp; Training Integral 360°</span>
+      </div>
+    </div>
+    <nav aria-label="Pie de página">
+      <ul>
+        <li><a href="#programa">Programa</a></li>
+        <li><a href="#planes">Planes</a></li>
+        <li><a href="#faq">Preguntas</a></li>
+        <li><a href="https://www.instagram.com/robassetto.surf/" target="_blank" rel="noopener">Instagram<span class="sr-only"> (se abre en otra pestaña)</span></a></li>
+      </ul>
+    </nav>
+    <p class="foot-legal">© <span id="year">2026</span> Ro Bassetto Surf · Club Ocampo, Costa Salguero, CABA</p>
   </div>
 </footer>
 

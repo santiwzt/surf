@@ -42,6 +42,47 @@
     });
   });
 
+  /* Menú en celular */
+  var mbtn = document.getElementById('menu-btn'), menu = document.getElementById('menu');
+  if (mbtn && menu){
+    var setMenu = function(open){
+      menu.classList.toggle('open', open);
+      mbtn.setAttribute('aria-expanded', String(open));
+      mbtn.querySelector('.menu-txt').textContent = open ? 'Cerrar' : 'Menú';
+    };
+    mbtn.addEventListener('click', function(){ setMenu(!menu.classList.contains('open')); });
+    menu.addEventListener('click', function(e){ if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && menu.classList.contains('open')){ setMenu(false); mbtn.focus(); } });
+    document.addEventListener('click', function(e){ if (menu.classList.contains('open') && !e.target.closest('.nav')) setMenu(false); });
+  }
+
+  /* Pack elegido: arma el mensaje para mandarle a Ro */
+  var PACKS = {
+    'Clase suelta': 'una clase suelta ($40.000)',
+    'Pack 4': 'el Pack 4 (4 clases, $152.000)',
+    'Pack 8': 'el Pack 8 (8 clases, $288.000)',
+    'Pack 10': 'el Pack 10 (10 clases, $340.000)'
+  };
+  var pick = document.getElementById('pick'), pickMsg = document.getElementById('pick-msg'), copyMsg = document.getElementById('copy-msg');
+  [].forEach.call(document.querySelectorAll('[data-plan]'), function(a){
+    a.addEventListener('click', function(){
+      var txt = PACKS[a.getAttribute('data-plan')];
+      if (!txt || !pick) return;
+      pickMsg.textContent = 'Hola Ro, quiero empezar con ' + txt + '. ¿Qué días tenés lugar?';
+      pick.hidden = false;
+    });
+  });
+  if (copyMsg){
+    copyMsg.addEventListener('click', function(){
+      var ok = function(){ copyMsg.textContent = '¡Copiado! Pegalo en Instagram'; copyMsg.classList.add('ok'); setTimeout(function(){ copyMsg.textContent = 'Copiar mensaje'; copyMsg.classList.remove('ok'); }, 2400); };
+      var sel = function(){ var r = document.createRange(); r.selectNodeContents(pickMsg); var s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+      try { navigator.clipboard.writeText(pickMsg.textContent).then(ok, sel); } catch(e){ sel(); }
+    });
+  }
+
+  /* Año en el pie */
+  var y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear();
+
   /* Copiar alias */
   var btn = document.getElementById('copy-alias'), code = document.getElementById('alias');
   if (btn){

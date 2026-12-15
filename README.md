@@ -7,15 +7,15 @@ Sitio web de **Ro Bassetto Surf · Coaching & Training Integral 360°** (Club Oc
 ```
 index.html            Página principal
 css/styles.css        Estilos (modo claro y oscuro)
-js/main.js            Pestañas del programa, carrusel, calculadora de packs y botón para copiar el alias
-data/planes.json      Precios de la clase individual y los packs (la calculadora los lee de acá)
+js/main.js            Menú del celular, aparición de secciones, mensaje del pack elegido y botón para copiar el alias
+data/planes.json      Precios de la clase individual y los packs (referencia)
 data/contenido.json   Datos del negocio: programa, herramientas, contacto
-assets/img/           Fotos
+assets/img/           Fotos (la portada también en WebP: hero-800.webp y hero-1600.webp)
 ```
 
 ## Cambiar precios
 
-Editá `data/planes.json`. La calculadora toma los valores de ese archivo cuando el sitio está publicado en un servidor. La lista de precios visible en `index.html` también hay que actualizarla a mano.
+Los precios están en tres lugares: las tarjetas de `index.html` (sección Planes), el mensaje que arma `js/main.js` (constante `PACKS`) y los datos para Google al principio de `index.html` (`makesOffer`). `data/planes.json` queda como referencia.
 
 ## Ver el sitio en tu compu
 
