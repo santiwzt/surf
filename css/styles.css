@@ -326,3 +326,4 @@ footer{background:#071419;color:rgba(241,245,242,.7);padding-block:48px 110px;fo
   .pick{width:100%}
 }
 @media (max-width:760px) and (prefers-reduced-motion:reduce){.swipe::after{animation:none}}
+@media (max-width:760px){.js .reveal{transform:none;transition:none}}
