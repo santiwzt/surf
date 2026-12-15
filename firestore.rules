@@ -1,0 +1,37 @@
+rules_version = '2';
+// Reglas de seguridad para Firestore. Copialas en Firebase > Firestore Database > Reglas.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function conCuenta() { return request.auth != null; }
+    function esAdmin() {
+      return conCuenta()
+        && get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.rol == 'admin';
+    }
+
+    // Precios: los lee cualquiera, solo administración los cambia.
+    match /ajustes/{id} { allow read: if true; allow write: if esAdmin(); }
+
+    // Cuentas: cada alumno ve y edita solo su nombre, nivel y objetivo.
+    // El pack y el rol los cambia solo administración.
+    match /usuarios/{uid} {
+      allow read: if conCuenta() && (request.auth.uid == uid || esAdmin());
+      allow create: if conCuenta() && request.auth.uid == uid
+        && request.resource.data.rol == 'alumno'
+        && request.resource.data.pack == null;
+      allow update: if esAdmin()
+        || (conCuenta() && request.auth.uid == uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nombre', 'nivel', 'objetivo']));
+      allow delete: if esAdmin();
+    }
+
+    // Turnos: el alumno pide y cancela los suyos mientras están pendientes; administración confirma.
+    match /turnos/{id} {
+      allow read: if conCuenta() && (resource.data.uid == request.auth.uid || esAdmin());
+      allow create: if conCuenta() && request.resource.data.uid == request.auth.uid
+        && request.resource.data.estado == 'pendiente';
+      allow update: if esAdmin();
+      allow delete: if esAdmin()
+        || (conCuenta() && resource.data.uid == request.auth.uid && resource.data.estado == 'pendiente');
+    }
+  }
+}

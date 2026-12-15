@@ -64,13 +64,16 @@
     'Pack 10': 'el Pack 10 (10 clases, $340.000)'
   };
   var pick = document.getElementById('pick'), pickMsg = document.getElementById('pick-msg'), copyMsg = document.getElementById('copy-msg');
-  [].forEach.call(document.querySelectorAll('[data-plan]'), function(a){
-    a.addEventListener('click', function(){
-      var txt = PACKS[a.getAttribute('data-plan')];
-      if (!txt || !pick) return;
-      pickMsg.textContent = 'Hola Ro, quiero empezar con ' + txt + '. ¿Qué días tenés lugar?';
-      pick.hidden = false;
-    });
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('[data-plan]');
+    if (!a || !pick) return;
+    var nombre = a.getAttribute('data-plan'), precio = Number(a.getAttribute('data-precio')), clases = Number(a.getAttribute('data-clases'));
+    var txt = precio && clases
+      ? (clases === 1 ? 'una clase suelta ($' + precio.toLocaleString('es-AR') + ')' : 'el ' + nombre + ' (' + clases + ' clases, $' + precio.toLocaleString('es-AR') + ')')
+      : PACKS[nombre];
+    if (!txt) return;
+    pickMsg.textContent = 'Hola Ro, quiero empezar con ' + txt + '. ¿Qué días tenés lugar?';
+    pick.hidden = false;
   });
   if (copyMsg){
     copyMsg.addEventListener('click', function(){

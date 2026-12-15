@@ -30,3 +30,20 @@ y entrá a http://localhost:8000.
 ## Publicar
 
 Es un sitio estático: sirve tal cual en GitHub Pages, Netlify o Vercel.
+
+## Cuentas (opcional, gratis con Firebase)
+
+La página tiene dos tipos de cuenta:
+
+- **Alumno:** ve su pack y cuántas clases le quedan, pide turnos (día y hora) y los cancela mientras están pendientes.
+- **Administración (Ro):** confirma o rechaza turnos, activa packs a cada alumno, descuenta clases y cambia los precios de la página.
+
+Para probarlas sin configurar nada, abrí la página con `?demo` al final de la dirección: todo funciona, pero se guarda solo en ese navegador.
+
+Mientras `js/firebase-config.js` esté vacío, la página se ve igual que siempre y no muestra "Ingresar". Para activarlas de verdad:
+
+1. Entrá a console.firebase.google.com con la cuenta de Google de Ro y creá un proyecto (plan Spark, gratis).
+2. En **Authentication**, activá **Google** y **Correo electrónico/contraseña**. En **Configuración > Dominios autorizados**, agregá el dominio de la página.
+3. En **Firestore Database**, creá la base y pegá `firestore.rules` en la pestaña **Reglas**.
+4. En **Configuración del proyecto > Tus apps**, agregá una app web y copiá `apiKey`, `authDomain`, `projectId` y `appId` en `js/firebase-config.js`.
+5. Publicá, entrá con la cuenta de Ro y, en Firestore, abrí `usuarios` > su documento y cambiá `rol` a `admin`.

@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=20261215b">
+<link rel="stylesheet" href="css/styles.css?v=20261216">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -49,6 +49,9 @@
         <li class="menu-cta"><a href="#contacto">Reservá tu clase</a></li>
       </ul>
     </nav>
+    <button class="cuenta-btn" type="button" data-cuenta hidden>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="cuenta-txt">Ingresar</span>
+    </button>
     <a class="btn sm" href="#contacto">Reservá</a>
   </div>
 </header>
@@ -294,6 +297,17 @@
 
 <a class="mbar btn" href="#contacto">Reservá tu clase</a>
 
-<script src="js/main.js?v=20261215b"></script>
+<dialog class="hoja" id="hoja-cuenta" aria-labelledby="hoja-titulo">
+  <div class="hoja-cab">
+    <h2 id="hoja-titulo">Ingresar</h2>
+    <button class="link" type="button" id="hoja-cerrar">Cerrar</button>
+  </div>
+  <div class="hoja-cuerpo" id="hoja-cuerpo"></div>
+</dialog>
+
+<script src="js/firebase-config.js?v=20261216"></script>
+<script src="js/datos.js?v=20261216"></script>
+<script src="js/main.js?v=20261216"></script>
+<script src="js/cuenta.js?v=20261216"></script>
 </body>
 </html>
