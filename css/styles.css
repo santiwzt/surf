@@ -256,3 +256,73 @@ footer{background:#071419;color:rgba(241,245,242,.7);padding-block:48px 110px;fo
   .js .reveal{transform:none}
   *{transition:none!important}
 }
+
+[hidden]{display:none!important}
+.swipe{display:none}
+
+/* ===== Celular primero: carruseles y secciones compactas ===== */
+@media (max-width:760px){
+  body{font-size:16px}
+  section{padding-block:56px}
+  h2{font-size:clamp(2.4rem,11.5vw,3.4rem)}
+  .swipe{display:flex;align-items:center;gap:8px;margin:14px 0 0;color:var(--muted);font-size:.88rem}
+  .swipe::after{content:"";width:28px;height:2px;border-radius:2px;background:currentColor;box-shadow:6px 0 0 -0px transparent;animation:swipe 1.6s ease-in-out infinite}
+  @keyframes swipe{50%{transform:translateX(8px)}}
+
+  /* Portada */
+  .hero{min-height:calc(100svh - 74px);padding-block:110px 96px}
+  .hero h1{font-size:clamp(3.4rem,17vw,5.2rem)}
+  .hero-small{font-size:.72rem;letter-spacing:.14em}
+  .hero-row{gap:18px}
+  .hero-row p{font-size:1.05rem}
+  .big360{display:none}
+
+  /* Sobre Ro: foto chica al lado de la frase */
+  .about{padding-block:40px}
+  .about-grid{grid-template-columns:88px minmax(0,1fr);gap:18px;align-items:start}
+  .about-photo{max-width:none;border-radius:50%;aspect-ratio:1}
+  blockquote{font-size:1.2rem;line-height:1.35}
+  .sign{margin-top:12px;font-size:.92rem}
+
+  /* Carruseles: programa, galería y packs */
+  .rows,.bento,.plan-grid,.plan-info{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;margin-inline:calc(-1 * var(--gl)) calc(-1 * var(--gr));padding-inline:var(--gl) var(--gr);scroll-padding-inline:var(--gl)}
+  .rows::-webkit-scrollbar,.bento::-webkit-scrollbar,.plan-grid::-webkit-scrollbar,.plan-info::-webkit-scrollbar{display:none}
+
+  .rows{gap:12px;margin-top:16px;padding-bottom:6px}
+  .row{flex:0 0 82%;scroll-snap-align:start;grid-template-columns:1fr;gap:14px;padding:10px 10px 22px;border-radius:26px;background:var(--surface);border:1px solid var(--line)}
+  .row.flip .row-img{order:0}
+  .row-img{aspect-ratio:4/3;border-radius:18px}
+  .row-text{gap:8px;padding-inline:8px}
+  .row h3{font-size:2rem}
+  .row p{font-size:1rem}
+
+  .gallery{padding-bottom:48px}
+  .bento{gap:10px;margin-top:16px;grid-auto-rows:auto}
+  .b,.b-agua,.b-video,.b-trips,.b-fis,.b-skate,.b-movil,.b-acomp{flex:0 0 70%;height:min(108vw,420px);scroll-snap-align:start;border-radius:22px}
+
+  .plans-head p{font-size:1rem}
+  .plan-grid{gap:12px;margin-top:8px;padding-top:22px;padding-bottom:10px;align-items:stretch}
+  .plan{flex:0 0 78%;scroll-snap-align:start;padding:24px 20px 20px}
+  .plan:hover,.plan.hot,.plan.hot:hover{transform:none}
+  .plan.hot{order:-1}
+  .amt{font-size:2.6rem}
+  .plan-info{gap:8px;margin-top:22px;padding-bottom:4px}
+  .plan-info li{flex:none;white-space:nowrap;scroll-snap-align:start}
+
+  /* Pasos */
+  .step-list{gap:10px;margin-top:24px}
+  .step{grid-template-columns:44px minmax(0,1fr);column-gap:14px;row-gap:4px;padding:18px;border-radius:22px}
+  .step-n{grid-row:span 2;width:44px;height:44px;font-size:1.2rem;margin:0}
+  .step h3{font-size:1.5rem;align-self:end}
+  .step p{grid-column:2;font-size:.98rem}
+
+  /* Preguntas y cierre */
+  summary{padding:18px 2px;font-size:1.05rem}
+  .cta{padding-block:72px 96px}
+  .cta h2{font-size:clamp(3rem,15vw,4.4rem)}
+  .cta p{font-size:1.05rem}
+  .ig{display:grid;grid-template-columns:1fr;width:100%}
+  .ig .btn{justify-content:center}
+  .pick{width:100%}
+}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){.swipe::after{animation:none}}
